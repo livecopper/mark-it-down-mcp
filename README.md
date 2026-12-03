@@ -45,7 +45,7 @@ The script creates `.venv` and prints the exact registration commands for your p
 ## Set up in Claude Code
 
 ```powershell
-claude mcp add mark-it-down --scope user -- "C:\work\tools\mark-it-down-mcp\.venv\Scripts\python.exe" -m mark_it_down_mcp
+claude mcp add mark-it-down --scope user -- "C:\tools\mark-it-down-mcp\.venv\Scripts\python.exe" -m mark_it_down_mcp
 claude mcp list
 ```
 
@@ -62,7 +62,7 @@ Then just ask: *"convert every file in C:\docs to markdown"*.
 {
   "mcpServers": {
     "mark-it-down": {
-      "command": "C:\\work\\tools\\mark-it-down-mcp\\.venv\\Scripts\\python.exe",
+      "command": "C:\\tools\\mark-it-down-mcp\\.venv\\Scripts\\python.exe",
       "args": ["-m", "mark_it_down_mcp"]
     }
   }
