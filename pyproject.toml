@@ -1,0 +1,28 @@
+[project]
+name = "mark-it-down-mcp"
+version = "0.1.0"
+description = "Local MCP server that converts PDF, Word and PowerPoint files to Markdown."
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.2,<2",
+    # shared conversion core (C:\work\tools\mark-it-down\converter.py).
+    # For a shared install, replace with a git URL or a local path:
+    #   "markitdown-app @ file:///C:/work/tools/mark-it-down"
+    "markitdown-app",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "python-docx", "python-pptx"]
+
+[project.scripts]
+mark-it-down-mcp = "mark_it_down_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
