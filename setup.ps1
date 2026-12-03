@@ -1,8 +1,18 @@
-# One-time setup: creates .venv and installs the server plus the shared converter.
+# Rebuilds .venv from scratch: installs the server plus the shared converter.
 # Expects the mark-it-down project next to this folder (..\mark-it-down).
-# Usage:  powershell -ExecutionPolicy Bypass -File .\setup.ps1
+# Usage:  powershell -ExecutionPolicy Bypass -File .\setup.ps1          (clean + rebuild)
+#         powershell -ExecutionPolicy Bypass -File .\setup.ps1 -Clean   (clean only)
+param([switch]$Clean)
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
+
+Write-Host "Cleaning rebuildable files..."
+if (Test-Path ".venv") { Remove-Item ".venv" -Recurse -Force }
+Get-ChildItem -Recurse -Force -Directory -Include "__pycache__", ".pytest_cache", "*.egg-info" `
+    -ErrorAction SilentlyContinue |
+    Where-Object { $_.FullName -notmatch '\\\.git\\' } |
+    Remove-Item -Recurse -Force
+if ($Clean) { return }
 
 $base = Join-Path (Split-Path $PSScriptRoot -Parent) "mark-it-down"
 if (-not (Test-Path (Join-Path $base "converter.py"))) {

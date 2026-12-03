@@ -1,0 +1,10 @@
+{
+  "name": "mark-it-down-mcp",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "clean": "powershell -ExecutionPolicy Bypass -File setup.ps1 -Clean",
+    "setup": "powershell -ExecutionPolicy Bypass -File setup.ps1",
+    "test": ".venv\\Scripts\\python.exe -m pytest"
+  }
+}
