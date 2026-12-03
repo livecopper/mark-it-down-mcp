@@ -52,9 +52,14 @@ C:\work\tools\mark-it-down-mcp\      (new)
 MCP project has its own `.venv` (independent of the UI's dev venv). `.gitignore`: `.venv`, `__pycache__`.
 
 ## Client setup and sharing
-Step-by-step instructions live in [README.md](README.md): install (`setup.ps1`), Claude Code
-(`claude mcp add ... --scope user`), Claude desktop app (Settings → Developer → Edit Config, JSON snippet,
-restart), and sharing (git with both folders side by side, zip, or project-scoped `.mcp.json`).
+Step-by-step instructions live in [README.md](README.md): install (`setup.ps1`), registration
+(Claude Code: `claude mcp add ... --scope user`; desktop app: Settings → Developer → Edit Config, JSON snippet,
+restart), a troubleshooting table, and sharing (git with both folders side by side, zip, or project-scoped `.mcp.json`).
+Registration rules: register only `mark-it-down-mcp` (the `mark-it-down` folder is a library it imports);
+use the full path of the `.venv` python where `setup.ps1` was run; Claude Code and the desktop app are
+registered separately; start a new session / restart the app afterwards.
+**Never copy or move a `.venv`** (absolute paths baked in). A copied venv gives `CONNECTION_CLOSED`
+(`No module named mark_it_down_mcp`); fix = delete `.venv`, rerun `setup.ps1`, re-register.
 Summary: the server runs on each user's machine, so "sharing" = share the code + each person runs `setup.ps1`
 and registers it. claude.ai in the browser cannot use it. Logging goes to stderr only.
 
@@ -67,7 +72,11 @@ and registers it. claude.ai in the browser cannot use it. Logging goes to stderr
 4. DONE `server.py` (`convert_to_markdown`).
 5. DONE Tests: 10 pass (formats, folder/recursive, collisions, overwrite, partial failure, real stdio round trip).
 6. DONE README with Claude Code / desktop app / sharing instructions; `setup.ps1`.
-7. TODO (user): register in Claude Code and Claude desktop on this machine and try it with a real file.
+7. DONE Registered in Claude Code (user scope) on the dev machine and converted the 12 PDFs in
+   `asa-release\milestones\ja` to `.md` (via the service function; the MCP tool itself had not loaded yet).
+   TODO (user): register in Claude desktop app; confirm the tool works from a fresh Claude Code session.
+7a. DONE README rewritten with registration steps for both apps, rebuild-venv guidance and troubleshooting
+   (after a copied venv at `c:	oolsepo` failed with CONNECTION_CLOSED).
 8. NOT RUN: `test/test_pdf_table_rendering.py` (needs running app + Playwright); UI not re-checked by hand
    after the refactor.
 

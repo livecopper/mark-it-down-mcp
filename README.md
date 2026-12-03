@@ -28,41 +28,53 @@ One tool: **`convert_to_markdown(path, ...)`**
 
 ## Install
 
-Requires Python 3.10+ and the `mark-it-down` project in the sibling folder.
+Requires Windows, Python 3.10+ and the `mark-it-down` project in the sibling folder:
 
 ```
-C:\tools\mark-it-down        (shared converter)
-C:\tools\mark-it-down-mcp    (this project)
+<any folder>\mark-it-down        (shared converter)
+<any folder>\mark-it-down-mcp    (this project)
 ```
+
+Examples below use `C:\tools\repo`; substitute your own folder.
 
 ```powershell
-cd C:\tools\mark-it-down-mcp
+cd C:\tools\repo\mark-it-down-mcp
 powershell -ExecutionPolicy Bypass -File .\setup.ps1
 ```
 
-The script creates `.venv` and prints the exact registration commands for your paths.
+The script creates `.venv`, installs both projects and prints the registration commands for your paths.
 
-## Set up in Claude Code
+**Never copy or move a `.venv`.** A venv stores absolute paths, so a copied one fails to start
+("Connection closed" in Claude). After moving or cloning the folders, delete `.venv` and run `setup.ps1` again.
+
+## Register the server
+
+Registering tells Claude which command starts the server. Do it once per machine, per app.
+Use the full path of the `.venv` python in the folder where you ran `setup.ps1`.
+
+### Claude Code
 
 ```powershell
-claude mcp add mark-it-down --scope user -- "C:\tools\mark-it-down-mcp\.venv\Scripts\python.exe" -m mark_it_down_mcp
+claude mcp add mark-it-down --scope user -- "C:\tools\repo\mark-it-down-mcp\.venv\Scripts\python.exe" -m mark_it_down_mcp
 claude mcp list
 ```
 
-`--scope user` makes it available in every project. Inside Claude Code, `/mcp` shows its status.
-Then just ask: *"convert every file in C:\docs to markdown"*.
+- `--scope user` makes it available in every project.
+- `claude mcp list` should show `mark-it-down ... ✔ Connected`. Inside Claude Code, `/mcp` shows the same.
+- Start a new Claude Code session after adding it, then ask: *"convert every file in C:\docs to markdown"*.
+- Already registered with a wrong path? Run `claude mcp remove mark-it-down` and add it again.
 
-## Set up in the Claude desktop app (chat)
+### Claude desktop app (chat)
 
 1. Open **Settings → Developer → Edit Config**. This opens `claude_desktop_config.json`
    (normally `%APPDATA%\Claude\claude_desktop_config.json`).
-2. Add the server (keep any servers already there; use doubled backslashes):
+2. Add the server, keeping any servers already there. Use doubled backslashes:
 
 ```json
 {
   "mcpServers": {
     "mark-it-down": {
-      "command": "C:\\tools\\mark-it-down-mcp\\.venv\\Scripts\\python.exe",
+      "command": "C:\tools\repo\mark-it-down-mcp\.venv\Scripts\python.exe",
       "args": ["-m", "mark_it_down_mcp"]
     }
   }
@@ -73,6 +85,24 @@ Then just ask: *"convert every file in C:\docs to markdown"*.
 4. Ask in chat: *"Convert C:\docs\spec.pdf to markdown."* Approve the tool call when asked.
 
 The browser version of claude.ai cannot reach local servers; use the desktop app.
+
+### Check it works without Claude
+
+```powershell
+cd C:\tools\repo\mark-it-down-mcp
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+### Troubleshooting
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `Failed to connect — CONNECTION_CLOSED` | Server crashed at startup. Usually a copied/moved `.venv`, or the sibling `mark-it-down` folder is missing. | Run `.\.venv\Scripts\python.exe -m mark_it_down_mcp` in a terminal to see the error. `No module named mark_it_down_mcp` means rebuild: delete `.venv`, run `setup.ps1`. |
+| `setup.ps1` says it cannot find `converter.py` | `mark-it-down` is not next to `mark-it-down-mcp`, or is an old version without `converter.py`. | Put the current `mark-it-down` beside it and rerun. |
+| Registered, but tool missing in the session | Session started before registration. | Start a new Claude Code session / restart the desktop app. |
+| Works in Claude Code, not in the desktop app | They are registered separately. | Add the JSON config above. |
+| Tool can't see an attached file | Chat attachments are not on disk for the server. | Give a path or folder. |
+| `claude` command not found | Claude Code CLI not on PATH. | Use the desktop app config, or install the CLI. |
 
 ## Share with others
 
