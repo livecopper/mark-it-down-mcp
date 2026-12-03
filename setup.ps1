@@ -6,6 +6,12 @@ param([switch]$Clean)
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
+Write-Host "Stopping processes running from .venv..."
+$venv = Join-Path $PSScriptRoot ".venv"
+Get-Process | Where-Object { $_.Path -and $_.Path.StartsWith("$venv\", "OrdinalIgnoreCase") } |
+    Stop-Process -Force
+Start-Sleep -Milliseconds 500
+
 Write-Host "Cleaning rebuildable files..."
 if (Test-Path ".venv") { Remove-Item ".venv" -Recurse -Force }
 Get-ChildItem -Recurse -Force -Directory -Include "__pycache__", ".pytest_cache", "*.egg-info" `
