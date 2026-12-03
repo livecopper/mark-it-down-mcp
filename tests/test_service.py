@@ -5,7 +5,8 @@ import pytest
 from mark_it_down_mcp.paths import collect_sources, plan_jobs
 from mark_it_down_mcp.service import convert_path
 
-SAMPLES = Path(r"C:\work\tools\mark-it-down\test")
+# sample documents live in the sibling mark-it-down project
+SAMPLES = Path(__file__).resolve().parents[2] / "mark-it-down" / "test"
 PDF = SAMPLES / "KANO-based Scoring Source.pdf"
 MHTML_DOC = next(SAMPLES.glob("FIAT*KANO-based+Scoring.doc"))
 
