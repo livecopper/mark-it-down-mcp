@@ -31,12 +31,12 @@ One tool: **`convert_to_markdown(path, ...)`**
 Requires Python 3.10+ and the `mark-it-down` project in the sibling folder.
 
 ```
-C:\work\tools\mark-it-down        (shared converter)
-C:\work\tools\mark-it-down-mcp    (this project)
+C:\tools\mark-it-down        (shared converter)
+C:\tools\mark-it-down-mcp    (this project)
 ```
 
 ```powershell
-cd C:\work\tools\mark-it-down-mcp
+cd C:\tools\mark-it-down-mcp
 powershell -ExecutionPolicy Bypass -File .\setup.ps1
 ```
 
