@@ -25,7 +25,8 @@ if (-not (Test-Path (Join-Path $base "converter.py"))) {
     throw "Cannot find $base\converter.py. Clone/copy the mark-it-down project next to this folder."
 }
 
-python -m venv .venv
+# Python 3.12: markitdown[all] dependencies (youtube-transcript-api etc.) don't support 3.14 yet.
+py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -e $base -e ".[test]"
 
